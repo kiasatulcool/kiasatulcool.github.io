@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TutorConnect - Find Tutors Near You</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f9f9f9;
+    }
+    header {
+      background: #3b82f6;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      font-size: 1.7rem;
+    }
+    .container {
+      max-width: 600px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    h2 {
+      margin-top: 0;
+      color: #111;
+    }
+    form {
+      display: grid;
+      gap: 1rem;
+    }
+    label {
+      font-weight: bold;
+    }
+    input, select, textarea, button {
+      padding: 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 100%;
+    }
+    button {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #2563eb;
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      color: #555;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        margin: 1rem;
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    TutorConnect - Local Tutor Matching Service
+  </header>
+
+  <div class="container">
+    <h2>📚 Request a Tutor</h2>
+    <form id="studentForm">
+      <label>Your Name</label>
+      <input type="text" id="s_name" required>
+
+      <label>Phone Number</label>
+      <input type="tel" id="s_phone" required>
+
+      <label>Locality / Area</label>
+      <input type="text" id="s_area" required>
+
+      <label>Class</label>
+      <select id="s_class" required>
+        <option value="">Select Class</option>
+        <option>5</option><option>6</option><option>7</option>
+        <option>8</option><option>9</option><option>10</option>
+        <option>11</option><option>12</option>
+      </select>
+
+      <label>Subject Required</label>
+      <input type="text" id="s_subject" required>
+
+      <label>Special Requirements (Optional)</label>
+      <textarea id="s_extra"></textarea>
+
+      <button type="submit">Submit Request</button>
+    </form>
+  </div>
+
+  <div class="container">
+    <h2>👨‍🏫 Register as a Tutor</h2>
+    <form id="tutorForm">
+      <label>Your Name</label>
+      <input type="text" id="t_name" required>
+
+      <label>Phone Number</label>
+      <input type="tel" id="t_phone" required>
+
+      <label>Locality / Area</label>
+      <input type="text" id="t_area" required>
+
+      <label>Subjects You Teach</label>
+      <input type="text" id="t_subjects" required>
+
+      <label>Experience</label>
+      <select id="t_experience" required>
+        <option value="">Select Experience</option>
+        <option>Less than 1 year</option>
+        <option>1-3 years</option>
+        <option>More than 3 years</option>
+      </select>
+
+      <label>Additional Info (Optional)</label>
+      <textarea id="t_extra"></textarea>
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  <footer>
+    &copy; 2025 TutorConnect | Designed by MD Kiasatul Mabood
+  </footer>
+
+  <script>
+    // 🟢 WhatsApp Message Sender
+    function sendToWhatsApp(data, type) {
+      const number = '917439938849'; // 🔁 Replace with your number (no +)
+      let message = `*${type === 'student' ? 'New Student Request' : 'New Tutor Registration'}*%0A`;
+      for (let key in data) {
+        message += `*${key}:* ${data[key]}%0A`;
+      }
+      const link = `https://wa.me/${number}?text=${message}`;
+      window.open(link, '_blank');
+    }
+
+    // 🎯 Student Form Submission
+    document.getElementById('studentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const data = {
+        Name: document.getElementById('s_name').value,
+        Phone: document.getElementById('s_phone').value,
+        Area: document.getElementById('s_area').value,
+        Class: document.getElementById('s_class').value,
+        Subject: document.getElementById('s_subject').value,
+        Note: document.getElementById('s_extra').value || 'N/A'
+      };
+      sendToWhatsApp(data, 'student');
+      alert('Request sent! We will get back to you soon.');
+      this.reset();
+    });
+
+    // 🎯 Tutor Form Submission
+    document.getElementById('tutorForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const data = {
+        Name: document.getElementById('t_name').value,
+        Phone: document.getElementById('t_phone').value,
+        Area: document.getElementById('t_area').value,
+        Subjects: document.getElementById('t_subjects').value,
+        Experience: document.getElementById('t_experience').value,
+        Note: document.getElementById('t_extra').value || 'N/A'
+      };
+      sendToWhatsApp(data, 'tutor');
+      alert('Registration sent! We’ll contact you when there’s a match.');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
